@@ -1,0 +1,4 @@
+# Dados pessoais: nunca vão para o GitHub
+dados/
+*backup*.json
+.claude/
