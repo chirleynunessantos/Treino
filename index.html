@@ -8,11 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Metas">
+<meta name="apple-mobile-web-app-title" content="Treino">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<title>Metas 2027</title>
+<title>Treino</title>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#10183a;--soft:#525b7d;--line:#d5daeb;--tint:#eaeffd;--track:#1746c8;--blue:#1746c8;--on:#fff;--hot:#ff7a33;--err:#b3201b}
@@ -72,7 +72,7 @@ fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0;dis
 </style>
 </head>
 <body>
-<header><div><h1>Metas 2027</h1>
+<header><div><h1>Treino</h1>
 <svg viewBox="0 0 400 210" role="img" aria-labelledby="pt"><title id="pt">Placar da semana</title>
 <g fill="none"><rect x="22" y="22" width="356" height="166" rx="83" stroke="#ffffff38" stroke-width="34"/>
 <rect id="prog" x="22" y="22" width="356" height="166" rx="83" stroke="#ff7a33" stroke-width="34" pathLength="100" stroke-dasharray="0 100"/>
@@ -112,7 +112,7 @@ function local(){let D;const L=[],le=()=>{const b=localStorage.getItem(LS);try{r
     doc:p=>{const[c,i]=p.split('/'),m=v=>({...D,[c]:{...D[c],[i]:JSON.parse(JSON.stringify(v))}});return{set:async v=>grava(m(v)),update:async v=>grava(m({...D[c][i],...v})),delete:async()=>{const x={...D[c]};delete x[i];grava({...D,[c]:x})}}},
     tudo:()=>D,troca:d=>grava(limpa(d))}}
 const ub=()=>{try{return localStorage.getItem(LB)}catch{return null}};
-async function backup(){const nome='metas-backup-'+hoje()+'.json',txt=JSON.stringify({app:'metas2027',v:1,data:hoje(),dados:db.tudo()}),f=new File([txt],nome,{type:'application/json'});
+async function backup(){const nome='treino-backup-'+hoje()+'.json',txt=JSON.stringify({app:'metas2027',v:1,data:hoje(),dados:db.tudo()}),f=new File([txt],nome,{type:'application/json'});
   const fim=()=>{try{localStorage.setItem(LB,hoje())}catch{}toast('Backup salvo.');draw()};
   if(navigator.canShare?.({files:[f]})&&/iPhone|iPad|Android/.test(navigator.userAgent)){try{await navigator.share({files:[f]});return fim()}catch(e){if(e?.name==='AbortError')return toast('Backup cancelado.')}}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);fim()}
@@ -296,7 +296,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 $('dlg').addEventListener('input',e=>{const p=e.target.dataset.f;if(p)setp(p,e.target.type==='checkbox'?e.target.checked:e.target.value)});
 $('dlg').addEventListener('change',async e=>{
   if(F?.kind==='ex'&&/^(tipo|med)$/.test(e.target.dataset.f)){const v=F.v;if(e.target.dataset.f==='tipo')v.med={forca:'kg',cardio:'tempo',abd:'tempo'}[v.tipo];v.atual=v.meta='';const i=e.target.id;form();$(i)?.focus()}
-  if(e.target.id==='f-res'&&e.target.files[0]){try{const d=JSON.parse(await e.target.files[0].text());if(d?.app!=='metas2027'||!d.dados)throw 0;if(F?.kind!=='restaurar')return;F.v.imp=limpa(d.dados);form()}catch{if(F)bad('Esse arquivo não é um backup do Metas.','f-res')}}
+  if(e.target.id==='f-res'&&e.target.files[0]){try{const d=JSON.parse(await e.target.files[0].text());if(d?.app!=='metas2027'||!d.dados)throw 0;if(F?.kind!=='restaurar')return;F.v.imp=limpa(d.dados);form()}catch{if(F)bad('Esse arquivo não é um backup do Treino.','f-res')}}
   if(e.target.id==='f-arq'&&e.target.files[0]){try{const d=JSON.parse(await e.target.files[0].text());if(!d||!d.v||!Array.isArray(d.treino))throw 0;const p=lerBackup(d);if(F?.kind!=='import')return;if(!p.exs.length&&!p.corpo.length)return bad('Esse backup não tem treinos nem medidas.','f-arq');F.v.imp=p;form()}catch{if(F)bad('Esse arquivo não é um backup do Organiza.','f-arq')}}});
 $('dlg').addEventListener('submit',e=>{e.preventDefault();save()});
 $('dlg').addEventListener('close',()=>{if(!$('dlg').open)F=null});

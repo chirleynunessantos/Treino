@@ -1,7 +1,7 @@
 {
-  "name": "Metas 2027",
-  "short_name": "Metas",
-  "description": "Metas, treinos e hábitos da semana. Funciona sem internet.",
+  "name": "Treino",
+  "short_name": "Treino",
+  "description": "Treinos, metas e hábitos da semana. Funciona sem internet.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

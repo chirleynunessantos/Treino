@@ -1,6 +1,6 @@
 /* Guarda os arquivos do app no iPhone para funcionar sem internet.
    Ao publicar uma nova versão, aumente o número em VERSAO. */
-const PREFIXO = 'metas2027-', VERSAO = PREFIXO + 'v1';
+const PREFIXO = 'metas2027-', VERSAO = PREFIXO + 'v2';
 const ARQUIVOS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 const FONTES = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 
